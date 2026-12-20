@@ -1,0 +1,3 @@
+module.exports=[50708,a=>{"use strict";var b=a.i(7997);a.s(["default",0,function(){return(0,b.jsxs)("main",{className:"flex min-h-screen flex-col items-center justify-center px-6 py-12 text-center",children:[(0,b.jsx)("p",{className:"text-xs font-medium uppercase tracking-[0.2em] text-neutral-400",children:"Step 0"}),(0,b.jsx)("h1",{className:"mt-3 text-3xl font-semibold tracking-tight text-neutral-100 sm:text-4xl",children:"Portfolio"}),(0,b.jsx)("p",{className:"mt-3 max-w-md text-sm text-neutral-400 sm:text-base",children:"Initial setup is live. Content and design are coming next."})]})}])},26030,function(a){a.n(a.i(50708))}];
+
+//# sourceMappingURL=app_page_tsx_1noek_qnm44jj._.js.map

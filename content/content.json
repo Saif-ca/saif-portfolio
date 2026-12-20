@@ -1,0 +1,363 @@
+{
+  "_note": "DRAFT v0.3 - items marked TODO need Saif's confirmation before the agent uses them.",
+  "name": "Muhammed Saif C A",
+  "shortName": "Saif",
+  "tagline": "I build things that work at both the hardware and software level.",
+  "title": "Software Developer | IoT & Embedded Systems | Python",
+  "about": "I come from both sides of the stack: a Diploma in Electrical & Electronics Engineering and a B.Tech in Information Technology. That means I understand systems from the circuit up, and I write code that is grounded in how machines actually behave. I currently work in business development at Daiviksoft Technologies, close to the product and tech teams on AI-driven healthcare solutions, and I'm looking to move into a development role where my understanding of client needs can directly shape what I build.",
+  "location": "Ernakulam, Kerala, India",
+  "availability": "Open to opportunities across India, open to relocation.",
+  "contact": {
+    "email": "muhamddsaif@gmail.com",
+    "github": "https://github.com/Saif-ca",
+    "linkedin": "https://www.linkedin.com/in/muhammed-saif-ca",
+    "phone": "+91 7994846317"
+  },
+  "resume_url": "/docs/resume.pdf",
+  "education": [
+    {
+      "institution": "Government Engineering College Idukki",
+      "degree": "B.Tech in Information Technology",
+      "years": "2022 - 2025"
+    },
+    {
+      "institution": "Thiagarajar Polytechnic College, Alagappanagar",
+      "degree": "Diploma in Electrical and Electronics Engineering",
+      "years": "2018 - 2021"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Daiviksoft Technologies",
+      "role": "Business Development Executive",
+      "years": "Aug 2026 - Present",
+      "location": "Kochi, Kerala",
+      "summary": "Generate B2B leads, understand client technology needs, and work with product and tech teams to turn requirements into solutions. Manage technical blog content for Daiviksoft and Medixar.ai, and research AI, automation and APIs to find workflow improvements."
+    },
+    {
+      "company": "Sutherland Global Services",
+      "role": "Associate - Account Management (Technical Service Delivery)",
+      "years": "Oct 2025 - Mar 2026",
+      "location": "Kochi, Kerala",
+      "summary": "Managed international customer accounts end to end within SLA timelines, troubleshot operational issues, tracked recurring problems with cross-functional teams, and produced daily performance reports."
+    },
+    {
+      "company": "Bud Ecosystem (MCP Foundry)",
+      "role": "Technical Intern",
+      "years": "Sep 2025",
+      "summary": "Supported the go-to-market launch of a platform built on the Model Context Protocol: documented API integrations, mapped deployment workflows, and did technical competitor research."
+    },
+    {
+      "company": "Kerala Development and Innovation Strategic Council (K-DISC)",
+      "role": "YIP Associate (Young Innovators Programme 5.0 and 6.0)",
+      "years": "Mar 2022 - Apr 2024",
+      "location": "Idukki, Kerala",
+      "summary": "Coordinated innovation events and delivered training to over 1,000 students across 60 institutions, and managed participant data and engagement reporting for the programme."
+    },
+    {
+      "company": "MuLearn Foundation",
+      "role": "Partner Engagement Intern",
+      "years": "Jun 2023 - Jan 2024",
+      "summary": "Drove institutional outreach and grew partnerships, including 15+ recruiter partnerships."
+    }
+  ],
+  "leadership": [
+    {
+      "org": "National Service Scheme, GEC Idukki",
+      "role": "Secretary",
+      "years": "Jan 2023 - Jan 2024",
+      "summary": "Led the college NSS chapter and its student volunteers across 30+ community programmes, including blood donation camps, literacy drives and tree plantation."
+    },
+    {
+      "org": "Casette Music Club, GEC Idukki",
+      "role": "Public Relations Manager, then Secretary",
+      "years": "Jan 2022 - Jan 2024",
+      "summary": "Ran club operations for a team of 25, organised music events and performances, and grew the club's audience and social presence by 200%."
+    }
+  ],
+  "projects": [
+    {
+      "slug": "lumos",
+      "title": "LUMOS - A Smart Electronic System for Classroom Automation",
+      "status": "done",
+      "year": "2025",
+      "type": "Final-year B.Tech team project (team of four), Government Engineering College Idukki",
+      "summary": "A smart classroom system that combines AI-based facial-recognition attendance with IoT control of lights and fans. A Flutter mobile app lets teachers and class representatives monitor and control the classroom remotely, and a NodeMCU (ESP8266) with relays and sensors responds to occupancy, light and temperature. Firebase keeps hardware, face-recognition module and app in sync in real time.",
+      "problem": "Manual roll calls waste class time and are error-prone, classroom devices are switched by hand with no energy monitoring, and differently-abled students have limited ability to adjust their surroundings independently.",
+      "highlights": [
+        "Camera-based face detection and recognition (VGGFace-based) that marks attendance automatically and logs present/absent students, date, teacher and timestamp to Firebase",
+        "Occupancy- and light-aware control of lights and fans using PIR and LDR sensors, with temperature and humidity (DHT11) driving fan behaviour in auto mode",
+        "Current sensing (ACS712) for energy monitoring and reports",
+        "Flutter mobile app with Firebase authentication and real-time updates",
+        "Unit, integration and user testing across the face-recognition, sensor, backend and app modules; Postman used to test the APIs"
+      ],
+      "tech": [
+        "Python",
+        "OpenCV",
+        "VGGFace",
+        "Embedded C/C++",
+        "NodeMCU ESP8266",
+        "Raspberry Pi",
+        "Flutter",
+        "Dart",
+        "Firebase",
+        "Postman"
+      ],
+      "hardware": [
+        "NodeMCU ESP8266",
+        "Raspberry Pi",
+        "Relays",
+        "PIR sensor",
+        "LDR sensor",
+        "DHT11 temperature/humidity sensor",
+        "ACS712 current sensor"
+      ],
+      "links": {
+        "github": "https://github.com/Saif-ca/LUMOS-Classroom-Automation"
+      },
+      "todo": "Needs: photos or demo video of the working system. The report gives no numeric accuracy figures, so none are claimed.",
+      "myRole": "Built the Flutter mobile app, did most of the IoT/hardware work, and trained the face-recognition model."
+    }
+  ],
+  "skills": {
+    "languages": [
+      "Python",
+      "C",
+      "C++",
+      "Dart",
+      "Java (Core)",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "software": [
+      "Flutter",
+      "React.js",
+      "REST APIs",
+      "SQL",
+      "Firebase",
+      "OOP",
+      "Git/GitHub",
+      "Docker (basics)",
+      "Linux CLI",
+      "Postman"
+    ],
+    "iot_embedded": [
+      "Microcontroller programming",
+      "Embedded systems",
+      "Circuit design"
+    ],
+    "ai_ml": [
+      "AI fundamentals"
+    ],
+    "other": [
+      "Business development",
+      "Client communication",
+      "Technical content writing",
+      "Event coordination",
+      "Team leadership"
+    ]
+  },
+  "certifications": [
+    "AI For Everyone",
+    "AWS Partner: Sales Accredited (Training Badge)"
+  ],
+  "faq": [
+    {
+      "intent": "where_study",
+      "keywords": [
+        "study",
+        "studied",
+        "college",
+        "education",
+        "degree",
+        "university",
+        "btech",
+        "qualification"
+      ],
+      "answer": "Saif has a B.Tech in Information Technology from Government Engineering College Idukki, and a Diploma in Electrical and Electronics Engineering from Thiagarajar Polytechnic College."
+    },
+    {
+      "intent": "current_role",
+      "keywords": [
+        "work",
+        "job",
+        "current",
+        "company",
+        "employer",
+        "role",
+        "doing now"
+      ],
+      "answer": "Saif is a Business Development Executive at Daiviksoft Technologies, working with product and tech teams on AI-driven solutions. He is looking to move into a development role."
+    },
+    {
+      "intent": "skills",
+      "keywords": [
+        "skills",
+        "tech stack",
+        "technologies",
+        "languages",
+        "know",
+        "tools"
+      ],
+      "answer": "Python, C, C++, Dart/Flutter, JavaScript and React, SQL and REST APIs, plus microcontroller and embedded systems work. See the Skills section for the full list."
+    },
+    {
+      "intent": "projects",
+      "keywords": [
+        "project",
+        "projects",
+        "built",
+        "portfolio",
+        "work samples"
+      ],
+      "answer": "Saif's main project is LUMOS, his final-year B.Tech project: a smart classroom system with facial-recognition attendance and IoT control of lights and fans. Ask about it for details.",
+      "action": "scroll:projects"
+    },
+    {
+      "intent": "lumos",
+      "keywords": [
+        "lumos",
+        "classroom",
+        "automation",
+        "final year project"
+      ],
+      "answer": "LUMOS is a team final-year project: a smart classroom system with facial-recognition attendance and IoT control of lights and fans. Saif built the Flutter mobile app, did most of the IoT hardware work and trained the face-recognition model.",
+      "action": "show_project:lumos"
+    },
+    {
+      "intent": "resume",
+      "keywords": [
+        "resume",
+        "cv",
+        "download",
+        "curriculum"
+      ],
+      "answer": "Here is Saif's resume.",
+      "action": "download_resume"
+    },
+    {
+      "intent": "contact",
+      "keywords": [
+        "contact",
+        "email",
+        "reach",
+        "hire",
+        "linkedin",
+        "github",
+        "connect"
+      ],
+      "answer": "You can email Saif at muhamddsaif@gmail.com or call +91 7994846317, or find him on LinkedIn and GitHub using the links in the Contact section.",
+      "action": "scroll:contact"
+    },
+    {
+      "intent": "availability",
+      "keywords": [
+        "available",
+        "open to",
+        "relocate",
+        "relocation",
+        "opportunities",
+        "looking for"
+      ],
+      "answer": "Saif is open to opportunities across India and open to relocation, especially developer, embedded systems and IoT roles."
+    },
+    {
+      "intent": "python",
+      "keywords": [
+        "python",
+        "backend",
+        "api"
+      ],
+      "answer": "Python is one of Saif's main languages. In LUMOS he trained the VGGFace-based face-recognition model used for attendance, and this chatbot's backend is written in Python too."
+    },
+    {
+      "intent": "iot_embedded",
+      "keywords": [
+        "iot",
+        "embedded",
+        "hardware",
+        "microcontroller",
+        "circuit",
+        "electronics"
+      ],
+      "answer": "Saif has a diploma in Electrical and Electronics Engineering and works with microcontrollers and sensors. In LUMOS he worked with a NodeMCU ESP8266, relays and PIR, LDR, DHT11 and ACS712 sensors, connected to a mobile app through Firebase."
+    },
+    {
+      "intent": "experience",
+      "keywords": [
+        "experience",
+        "internship",
+        "intern",
+        "previous",
+        "background"
+      ],
+      "answer": "Saif has worked at Daiviksoft Technologies and Sutherland Global Services, interned at Bud Ecosystem and MuLearn Foundation, and spent two years with K-DISC's Young Innovators Programme.",
+      "action": "scroll:timeline"
+    },
+    {
+      "intent": "leadership",
+      "keywords": [
+        "leadership",
+        "nss",
+        "club",
+        "volunteer",
+        "secretary",
+        "team"
+      ],
+      "answer": "At college Saif was Secretary of the NSS chapter and of the Casette Music Club, leading volunteers, events and outreach."
+    },
+    {
+      "intent": "certifications",
+      "keywords": [
+        "certification",
+        "certifications",
+        "certificate",
+        "certified",
+        "aws",
+        "ai"
+      ],
+      "answer": "Saif holds the AI For Everyone certification and the AWS Partner: Sales Accredited training badge."
+    },
+    {
+      "intent": "location",
+      "keywords": [
+        "where",
+        "location",
+        "based",
+        "live",
+        "city",
+        "kerala"
+      ],
+      "answer": "Saif is based in Ernakulam, Kerala, India."
+    },
+    {
+      "intent": "flutter_mobile",
+      "keywords": [
+        "flutter",
+        "mobile",
+        "app",
+        "android",
+        "ios",
+        "dart"
+      ],
+      "answer": "Saif built the LUMOS mobile app himself with Flutter and Dart, using Firebase for login and real-time data.",
+      "action": "show_project:lumos"
+    },
+    {
+      "intent": "face_recognition",
+      "keywords": [
+        "face",
+        "facial",
+        "recognition",
+        "attendance",
+        "opencv",
+        "ai",
+        "machine learning"
+      ],
+      "answer": "LUMOS automates attendance with face detection and recognition: the camera detects students, matches faces against stored embeddings, and logs present and absent students to Firebase.",
+      "action": "show_project:lumos"
+    }
+  ],
+  "fallback": "I can only answer questions about Saif's work, projects and background. Try asking about his education, projects, skills or resume."
+}
