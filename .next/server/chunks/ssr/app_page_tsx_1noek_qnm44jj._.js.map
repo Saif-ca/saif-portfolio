@@ -1,9 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../app/page.tsx"],"sourcesContent":["export default function Home() {\n  return (\n    <main className=\"flex min-h-screen flex-col items-center justify-center px-6 py-12 text-center\">\n      <p className=\"text-xs font-medium uppercase tracking-[0.2em] text-neutral-400\">\n        Step 0\n      </p>\n      <h1 className=\"mt-3 text-3xl font-semibold tracking-tight text-neutral-100 sm:text-4xl\">\n        Portfolio\n      </h1>\n      <p className=\"mt-3 max-w-md text-sm text-neutral-400 sm:text-base\">\n        Initial setup is live. Content and design are coming next.\n      </p>\n    </main>\n  );\n}\n"],"names":["Home","className"],"mappings":"iCAAe,SAASA,EACtB,MACE,CAAA,EAAA,EAAA,IAAA,EAAC,OAAA,CAAKC,UAAU,0FACd,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAEA,UAAU,2EAAkE,WAG/E,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAGA,UAAU,mFAA0E,cAGxF,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAEA,UAAU,+DAAsD,iEAKzE"}},
-    {"offset": {"line": 0, "column": 599}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
-    {"offset": {"line": 0, "column": 606}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
-    {"offset": {"line": 0, "column": 634}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
-}
