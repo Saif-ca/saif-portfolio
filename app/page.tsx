@@ -5,6 +5,7 @@ import { FeaturedProject } from "@/components/FeaturedProject";
 import { Hero } from "@/components/Hero";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
+import { SectionDivider } from "@/components/SectionDivider";
 import { SkillsSection } from "@/components/SkillsSection";
 import { content } from "@/lib/content";
 
@@ -22,11 +23,19 @@ export default function Home() {
           availability={content.availability}
         />
 
+        <SectionDivider variant="right" />
+
         <FeaturedProject projects={content.projects} />
+
+        <SectionDivider variant="left" />
 
         <ExperienceTimeline experience={content.experience} />
 
+        <SectionDivider variant="center" />
+
         <SkillsSection skills={content.skills} />
+
+        <SectionDivider variant="right" />
 
         <AboutSection
           about={content.about}
@@ -34,6 +43,8 @@ export default function Home() {
           leadership={content.leadership}
           certifications={content.certifications}
         />
+
+        <SectionDivider variant="left" />
 
         <ContactSection
           contact={content.contact}
@@ -43,11 +54,11 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-border py-8">
-        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 px-5 sm:px-8">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-5 sm:px-8">
           <p className="font-mono text-xs text-text-subtle">{content.name}</p>
           <a
             href="#hero"
-            className="font-mono text-xs uppercase tracking-[0.16em] text-text-muted transition-colors duration-200 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-[var(--radius-sm)]"
+            className="rounded-[var(--radius-sm)] font-mono text-xs uppercase tracking-[0.16em] text-text-muted transition-colors duration-200 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Back to top ↑
           </a>

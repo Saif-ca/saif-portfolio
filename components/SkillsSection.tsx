@@ -24,23 +24,23 @@ export function SkillsSection({ skills }: { skills: Skills }) {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="scroll-mt-20 border-b border-border py-16 sm:py-20"
+      className="scroll-mt-20 py-16 sm:py-24"
     >
-      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <FadeIn>
           <SectionLabel>Skills</SectionLabel>
           <h2
             id="skills-heading"
-            className="mt-3 font-heading text-2xl font-semibold tracking-tight text-text sm:text-3xl"
+            className="mt-3 font-heading text-2xl font-semibold tracking-tight text-text sm:text-3xl lg:text-4xl"
           >
             Capabilities &amp; Tools
           </h2>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid w-full grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {categories.map(([key, items]) => (
               <div
                 key={key}
-                className="rounded-card border border-border bg-surface p-5 transition-all duration-300 hover:border-accent-border hover:bg-surface-elevated hover:shadow-accent-glow"
+                className="w-full rounded-card border border-border bg-surface p-5 transition-all duration-300 hover:border-accent-border hover:bg-surface-elevated hover:shadow-accent-glow sm:p-6"
               >
                 <h3 className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent">
                   {formatCategoryLabel(key)}

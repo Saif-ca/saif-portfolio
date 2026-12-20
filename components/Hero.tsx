@@ -10,130 +10,154 @@ interface HeroProps {
 }
 
 export function Hero({ name, title, tagline, location, availability }: HeroProps) {
+  const nonBreakingName = name.replace(/ /g, "\u00A0");
+
   return (
     <section
       id="hero"
-      className="relative scroll-mt-20 overflow-hidden border-b border-border py-14 sm:py-20 lg:py-24"
+      className="relative scroll-mt-20 overflow-x-clip py-20 sm:py-28 lg:py-36"
     >
-      {/* Subtle decorative circuit-line motif */}
-      <svg
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]"
+      {/* Signal arcs + faint circuit-trace SVG background */}
+      <div
+        className="pointer-events-none absolute inset-0 overflow-hidden"
         aria-hidden="true"
-        xmlns="http://www.w3.org/2000/svg"
       >
-        <defs>
-          <pattern
-            id="circuit-grid"
-            width="96"
-            height="96"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M0 48h32l12-12h28l12 12h12M48 0v20M48 76v20"
-              fill="none"
+        <svg
+          className="h-full w-full"
+          viewBox="0 0 1200 620"
+          preserveAspectRatio="xMaxYMid slice"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <radialGradient id="signal-fade" cx="82%" cy="46%" r="65%">
+              <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.14" />
+              <stop offset="50%" stopColor="var(--accent)" stopOpacity="0.04" />
+              <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+
+          {/* Very soft radial ambient wash */}
+          <rect width="1200" height="620" fill="url(#signal-fade)" />
+
+          {/* Concentric thin signal arcs */}
+          <g stroke="var(--accent)" strokeLinecap="round">
+            <circle cx="980" cy="270" r="110" strokeWidth="1" strokeOpacity="0.24" />
+            <circle
+              cx="980"
+              cy="270"
+              r="185"
+              strokeWidth="0.9"
+              strokeOpacity="0.19"
+              strokeDasharray="160 36 420 28"
+            />
+            <circle cx="980" cy="270" r="265" strokeWidth="0.9" strokeOpacity="0.15" />
+            <circle
+              cx="980"
+              cy="270"
+              r="350"
+              strokeWidth="0.85"
+              strokeOpacity="0.12"
+              strokeDasharray="240 44 540 36"
+            />
+            <circle cx="980" cy="270" r="440" strokeWidth="0.8" strokeOpacity="0.09" />
+            <circle
+              cx="980"
+              cy="270"
+              r="535"
+              strokeWidth="0.75"
+              strokeOpacity="0.065"
+              strokeDasharray="180 60 380 48"
+            />
+            <circle cx="980" cy="270" r="640" strokeWidth="0.7" strokeOpacity="0.045" />
+          </g>
+
+          {/* Signal origin point */}
+          <circle cx="980" cy="270" r="4" fill="var(--accent)" fillOpacity="0.4" />
+          <circle
+            cx="980"
+            cy="270"
+            r="14"
+            stroke="var(--accent)"
+            strokeWidth="1"
+            strokeOpacity="0.25"
+          />
+
+          {/* Faint chamfered circuit-trace lines */}
+          <g stroke="var(--accent)" strokeWidth="1" strokeOpacity="0.12">
+            <path d="M540 120h150l34 34h120l26 26h110" />
+            <path d="M420 455h180l36-36h130l28-28h140" />
+            <path d="M720 520h95l24-24h145" />
+            <path d="M640 60h110l30 30h90" />
+            <path d="M980 284v132l-30 30v90" />
+          </g>
+
+          {/* Circuit node dots & vias */}
+          <g>
+            <circle cx="690" cy="120" r="2.5" fill="var(--accent)" fillOpacity="0.24" />
+            <circle
+              cx="844"
+              cy="154"
+              r="3.5"
+              fill="var(--bg)"
               stroke="var(--accent)"
               strokeWidth="1"
+              strokeOpacity="0.22"
             />
-            <circle cx="32" cy="48" r="2" fill="var(--accent)" />
-            <circle cx="72" cy="36" r="2" fill="var(--accent)" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#circuit-grid)" />
-      </svg>
+            <circle cx="600" cy="455" r="2.5" fill="var(--accent)" fillOpacity="0.22" />
+            <circle
+              cx="766"
+              cy="419"
+              r="3.5"
+              fill="var(--bg)"
+              stroke="var(--accent)"
+              strokeWidth="1"
+              strokeOpacity="0.2"
+            />
+            <circle cx="815" cy="520" r="2.5" fill="var(--accent)" fillOpacity="0.18" />
+            <circle cx="750" cy="60" r="2" fill="var(--accent)" fillOpacity="0.18" />
+            <circle cx="950" cy="446" r="2.5" fill="var(--accent)" fillOpacity="0.22" />
+          </g>
+        </svg>
 
-      <div className="relative mx-auto w-full max-w-5xl px-5 sm:px-8">
+        {/* Left-edge readability gradient */}
+        <div className="absolute inset-0 bg-gradient-to-r from-bg via-bg/75 to-transparent" />
+      </div>
+
+      <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
         <FadeIn>
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left column: copy & CTAs */}
-            <div className="min-w-0 lg:col-span-7">
-              <SectionLabel>{title}</SectionLabel>
-              <h1 className="mt-4 font-heading text-4xl font-semibold tracking-tight text-text sm:text-5xl lg:text-6xl">
-                {name}
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-text-muted sm:text-lg">
-                {tagline}
-              </p>
+          <SectionLabel>{title}</SectionLabel>
 
-              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-text-subtle">
-                <span className="inline-flex items-center gap-1.5">
-                  <span
-                    className="inline-block h-1.5 w-1.5 rounded-full bg-accent"
-                    aria-hidden="true"
-                  />
-                  {location}
-                </span>
-                <span aria-hidden="true" className="hidden text-border-strong sm:inline">
-                  /
-                </span>
-                <span>{availability}</span>
-              </div>
+          <h1 className="mt-5 whitespace-nowrap font-heading text-[clamp(1.85rem,6.2vw,5.25rem)] font-semibold leading-[1.03] tracking-tight text-text">
+            {nonBreakingName}
+          </h1>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  href="#projects"
-                  className="inline-flex items-center justify-center rounded-button bg-accent px-5 py-2.5 text-sm font-medium text-accent-contrast transition-all duration-200 hover:bg-accent-hover hover:shadow-accent-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-                >
-                  View Featured Project
-                </a>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center justify-center rounded-button border border-border-strong bg-surface px-5 py-2.5 text-sm font-medium text-text transition-all duration-200 hover:border-accent-border hover:text-accent hover:shadow-accent-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-                >
-                  Contact
-                </a>
-              </div>
-            </div>
+          <p className="mt-6 max-w-4xl font-heading text-[clamp(1.15rem,2.4vw,1.9rem)] font-normal leading-[1.35] text-text-muted">
+            {tagline}
+          </p>
 
-            {/* Right column: reserved space for future 3D avatar */}
-            <div className="lg:col-span-5">
-              <div
-                aria-label="Reserved space for future 3D avatar"
-                className="relative flex min-h-[220px] w-full flex-col items-center justify-center rounded-card border border-dashed border-border-strong bg-surface/60 px-6 py-10 text-center sm:min-h-[280px] lg:min-h-[340px]"
-              >
-                {/* Corner circuit accents */}
-                <span
-                  className="pointer-events-none absolute left-0 top-0 h-5 w-5 rounded-tl-card border-l border-t border-accent/60"
-                  aria-hidden="true"
-                />
-                <span
-                  className="pointer-events-none absolute right-0 top-0 h-5 w-5 rounded-tr-card border-r border-t border-accent/60"
-                  aria-hidden="true"
-                />
-                <span
-                  className="pointer-events-none absolute bottom-0 left-0 h-5 w-5 rounded-bl-card border-b border-l border-accent/60"
-                  aria-hidden="true"
-                />
-                <span
-                  className="pointer-events-none absolute bottom-0 right-0 h-5 w-5 rounded-br-card border-b border-r border-accent/60"
-                  aria-hidden="true"
-                />
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-text-subtle">
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                className="inline-block h-1.5 w-1.5 rounded-full bg-accent"
+                aria-hidden="true"
+              />
+              {location}
+            </span>
+            <span aria-hidden="true" className="hidden text-border-strong sm:inline">
+              /
+            </span>
+            <span>{availability}</span>
+          </div>
 
-                <div
-                  className="flex h-12 w-12 items-center justify-center rounded-full border border-accent-border bg-accent-soft text-accent"
-                  aria-hidden="true"
-                >
-                  <svg
-                    className="h-5 w-5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" />
-                    <path d="m4 7.5 8 4.5 8-4.5" />
-                    <path d="M12 12v9" />
-                  </svg>
-                </div>
-                <p className="mt-4 font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
-                  3D Avatar Placeholder
-                </p>
-                <p className="mt-2 max-w-[220px] text-xs leading-relaxed text-text-subtle">
-                  Interactive avatar scene will be mounted here in a later step.
-                </p>
-              </div>
-            </div>
+          <div className="mt-10">
+            <a
+              href="#projects"
+              className="inline-flex items-center justify-center gap-2 rounded-button bg-accent px-6 py-3 text-sm font-medium text-accent-contrast transition-all duration-200 hover:bg-accent-hover hover:shadow-accent-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            >
+              <span>View Featured Project</span>
+              <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </FadeIn>
       </div>

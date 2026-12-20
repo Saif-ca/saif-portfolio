@@ -1,5 +1,6 @@
 import type { ProjectItem } from "@/lib/content.types";
 import { FadeIn } from "./FadeIn";
+import { ProjectDetailsToggle } from "./ProjectDetailsToggle";
 import { SectionLabel } from "./SectionLabel";
 import { SkillPill } from "./SkillPill";
 
@@ -19,28 +20,31 @@ export function FeaturedProject({ projects }: { projects: ProjectItem[] }) {
   if (!featured) return null;
 
   const statusLabel = featured.status === "done" ? "Completed" : "In Progress";
+  const allHighlights = featured.highlights ?? [];
+  const primaryHighlights = allHighlights.slice(0, 3);
+  const remainingHighlights = allHighlights.slice(3);
   const links = Object.entries(featured.links);
 
   return (
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="scroll-mt-20 border-b border-border py-16 sm:py-20"
+      className="scroll-mt-20 py-20 sm:py-28"
     >
-      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <FadeIn>
           <SectionLabel>Featured Project</SectionLabel>
           <h2
             id="projects-heading"
-            className="mt-3 font-heading text-2xl font-semibold tracking-tight text-text sm:text-3xl"
+            className="mt-3 font-heading text-2xl font-semibold tracking-tight text-text sm:text-3xl lg:text-4xl"
           >
             Selected Work
           </h2>
 
-          <article className="group relative mt-8 rounded-card border border-border bg-surface p-5 transition-all duration-300 hover:border-accent-border hover:bg-surface-elevated hover:shadow-accent-glow sm:p-8">
+          <article className="group relative mt-8 w-full rounded-card border border-border bg-surface p-5 transition-all duration-300 hover:border-accent-border hover:bg-surface-elevated hover:shadow-accent-glow sm:p-8 lg:p-10">
             {/* Subtle corner circuit trace */}
             <span
-              className="pointer-events-none absolute right-0 top-0 h-8 w-8 rounded-tr-card border-r border-t border-accent/0 transition-colors duration-300 group-hover:border-accent/50"
+              className="pointer-events-none absolute right-0 top-0 h-10 w-10 rounded-tr-card border-r border-t border-accent/0 transition-colors duration-300 group-hover:border-accent/50"
               aria-hidden="true"
             />
 
@@ -49,53 +53,96 @@ export function FeaturedProject({ projects }: { projects: ProjectItem[] }) {
               {featured.year ? (
                 <span className="font-mono text-xs text-text-subtle">{featured.year}</span>
               ) : null}
+              {featured.type ? (
+                <>
+                  <span aria-hidden="true" className="hidden text-border-strong sm:inline">
+                    ·
+                  </span>
+                  <span className="font-mono text-xs text-text-subtle">{featured.type}</span>
+                </>
+              ) : null}
             </div>
 
-            <h3 className="mt-4 font-heading text-xl font-semibold tracking-tight text-text sm:text-2xl">
+            <h3 className="mt-4 font-heading text-xl font-semibold tracking-tight text-text sm:text-2xl lg:text-3xl">
               {featured.title}
             </h3>
 
-            {featured.type ? (
-              <p className="mt-1.5 font-mono text-xs text-text-subtle">{featured.type}</p>
-            ) : null}
+            {/* Clearly labelled media placeholder for photos or demo video */}
+            <div
+              role="img"
+              aria-label="Media placeholder for project photos or demo video"
+              className="relative mt-6 flex aspect-[16/9] w-full flex-col items-center justify-center rounded-button border border-dashed border-border-strong bg-bg/80 px-6 text-center sm:aspect-[21/8]"
+            >
+              <span
+                className="pointer-events-none absolute left-0 top-0 h-4 w-4 rounded-tl-button border-l border-t border-accent/50"
+                aria-hidden="true"
+              />
+              <span
+                className="pointer-events-none absolute right-0 top-0 h-4 w-4 rounded-tr-button border-r border-t border-accent/50"
+                aria-hidden="true"
+              />
+              <span
+                className="pointer-events-none absolute bottom-0 left-0 h-4 w-4 rounded-bl-button border-b border-l border-accent/50"
+                aria-hidden="true"
+              />
+              <span
+                className="pointer-events-none absolute bottom-0 right-0 h-4 w-4 rounded-br-button border-b border-r border-accent/50"
+                aria-hidden="true"
+              />
 
-            <p className="mt-4 max-w-3xl text-sm leading-relaxed text-text-muted sm:text-base">
+              <div
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-accent-border bg-accent-soft text-accent"
+                aria-hidden="true"
+              >
+                <svg
+                  className="h-5 w-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect width="18" height="14" x="3" y="5" rx="2" />
+                  <path d="m10 9 5 3-5 3V9Z" />
+                </svg>
+              </div>
+              <p className="mt-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent">
+                Media Placeholder
+              </p>
+              <p className="mt-1.5 text-xs text-text-subtle">
+                Project photos or demo video coming soon
+              </p>
+            </div>
+
+            <p className="mt-6 text-sm leading-relaxed text-text-muted sm:text-base">
               {featured.summary}
             </p>
 
             {featured.myRole ? (
-              <div className="mt-6 rounded-button border border-border bg-bg/70 px-4 py-3.5">
+              <div className="mt-6 rounded-button border border-border bg-bg/70 px-4 py-3.5 sm:px-5">
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
                   My Role
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-text">{featured.myRole}</p>
-              </div>
-            ) : null}
-
-            {featured.problem ? (
-              <div className="mt-6">
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-text-subtle">
-                  Problem
-                </p>
-                <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-text-muted">
-                  {featured.problem}
+                <p className="mt-1 text-sm leading-relaxed text-text sm:text-base">
+                  {featured.myRole}
                 </p>
               </div>
             ) : null}
 
-            {featured.highlights && featured.highlights.length > 0 ? (
+            {primaryHighlights.length > 0 ? (
               <div className="mt-6">
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-text-subtle">
                   Key Highlights
                 </p>
-                <ul className="mt-2.5 space-y-2">
-                  {featured.highlights.map((item) => (
+                <ul className="mt-2.5 space-y-2.5">
+                  {primaryHighlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-text-muted"
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-text-muted sm:text-base"
                     >
                       <span
-                        className="mt-2 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                        className="mt-2.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -105,33 +152,13 @@ export function FeaturedProject({ projects }: { projects: ProjectItem[] }) {
               </div>
             ) : null}
 
-            <div className="mt-7 grid grid-cols-1 gap-5 border-t border-border pt-6 md:grid-cols-2">
-              {featured.tech.length > 0 ? (
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-text-subtle">
-                    Tech Stack
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
-                    {featured.tech.map((techItem) => (
-                      <SkillPill key={techItem}>{techItem}</SkillPill>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-
-              {featured.hardware && featured.hardware.length > 0 ? (
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-text-subtle">
-                    Hardware
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
-                    {featured.hardware.map((hwItem) => (
-                      <SkillPill key={hwItem}>{hwItem}</SkillPill>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-            </div>
+            <ProjectDetailsToggle
+              idPrefix={featured.slug}
+              problem={featured.problem}
+              remainingHighlights={remainingHighlights}
+              tech={featured.tech}
+              hardware={featured.hardware}
+            />
 
             {links.length > 0 ? (
               <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-5">

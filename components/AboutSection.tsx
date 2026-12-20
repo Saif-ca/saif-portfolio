@@ -20,23 +20,23 @@ export function AboutSection({
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="scroll-mt-20 border-b border-border py-16 sm:py-20"
+      className="scroll-mt-20 py-16 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <FadeIn>
           <SectionLabel>About</SectionLabel>
           <h2
             id="about-heading"
-            className="mt-3 font-heading text-2xl font-semibold tracking-tight text-text sm:text-3xl"
+            className="mt-3 font-heading text-2xl font-semibold tracking-tight text-text sm:text-3xl lg:text-4xl"
           >
             Background
           </h2>
 
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-text-muted sm:text-lg">
+          <p className="mt-5 w-full text-base leading-relaxed text-text-muted sm:text-lg">
             {about}
           </p>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="mt-8 grid w-full grid-cols-1 gap-5 md:grid-cols-2">
             {education.length > 0 ? (
               <div className="rounded-card border border-border bg-surface p-5 sm:p-6">
                 <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent">

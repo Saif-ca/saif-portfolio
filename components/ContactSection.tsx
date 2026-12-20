@@ -15,19 +15,19 @@ export function ContactSection({ contact, location, availability }: ContactSecti
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 py-16 sm:py-20"
+      className="scroll-mt-20 py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <FadeIn>
-          <div className="rounded-card border border-border bg-surface p-6 transition-all duration-300 hover:border-accent-border hover:shadow-accent-glow sm:p-10">
+          <div className="w-full rounded-card border border-border bg-surface p-6 transition-all duration-300 hover:border-accent-border hover:shadow-accent-glow sm:p-10">
             <SectionLabel>Contact</SectionLabel>
             <h2
               id="contact-heading"
-              className="mt-3 font-heading text-2xl font-semibold tracking-tight text-text sm:text-3xl"
+              className="mt-3 font-heading text-2xl font-semibold tracking-tight text-text sm:text-3xl lg:text-4xl"
             >
               Get in Touch
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-muted sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-text-muted sm:text-base">
               {availability}
             </p>
             <p className="mt-1.5 font-mono text-xs text-text-subtle">{location}</p>
