@@ -1,4 +1,5 @@
 import type { ContactInfo } from "@/lib/content.types";
+import { Container } from "./Container";
 import { FadeIn } from "./FadeIn";
 import { SectionLabel } from "./SectionLabel";
 
@@ -17,7 +18,7 @@ export function ContactSection({ contact, location, availability }: ContactSecti
       aria-labelledby="contact-heading"
       className="scroll-mt-20 py-20 sm:py-28 lg:py-32"
     >
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <Container>
         <FadeIn>
           <div className="w-full rounded-card border border-border bg-surface p-6 transition-all duration-300 hover:border-accent-border hover:shadow-accent-glow sm:p-10">
             <SectionLabel>Contact</SectionLabel>
@@ -89,7 +90,7 @@ export function ContactSection({ contact, location, availability }: ContactSecti
             </div>
           </div>
         </FadeIn>
-      </div>
+      </Container>
     </section>
   );
 }

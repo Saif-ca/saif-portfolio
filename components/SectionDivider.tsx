@@ -1,14 +1,13 @@
+import { Container } from "./Container";
+
 interface SectionDividerProps {
   variant?: "center" | "left" | "right";
 }
 
 export function SectionDivider({ variant = "center" }: SectionDividerProps) {
   return (
-    <div
-      className="mx-auto w-full max-w-6xl px-5 sm:px-8"
-      aria-hidden="true"
-    >
-      <div className="relative flex h-6 items-center">
+    <Container>
+      <div className="relative flex h-6 items-center" aria-hidden="true">
         {/* Base hairline */}
         <div className="h-px w-full bg-gradient-to-r from-transparent via-border-strong to-transparent" />
 
@@ -36,6 +35,6 @@ export function SectionDivider({ variant = "center" }: SectionDividerProps) {
           <circle cx="82" cy="12" r="2" fill="var(--bg)" stroke="currentColor" strokeWidth="1" />
         </svg>
       </div>
-    </div>
+    </Container>
   );
 }

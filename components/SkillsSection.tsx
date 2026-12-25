@@ -1,4 +1,5 @@
 import type { Skills } from "@/lib/content.types";
+import { Container } from "./Container";
 import { FadeIn } from "./FadeIn";
 import { SectionLabel } from "./SectionLabel";
 import { SkillPill } from "./SkillPill";
@@ -26,7 +27,7 @@ export function SkillsSection({ skills }: { skills: Skills }) {
       aria-labelledby="skills-heading"
       className="scroll-mt-20 py-16 sm:py-24"
     >
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <Container>
         <FadeIn>
           <SectionLabel>Skills</SectionLabel>
           <h2
@@ -54,7 +55,7 @@ export function SkillsSection({ skills }: { skills: Skills }) {
             ))}
           </div>
         </FadeIn>
-      </div>
+      </Container>
     </section>
   );
 }

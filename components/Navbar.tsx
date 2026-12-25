@@ -17,7 +17,7 @@ export function Navbar({ brand }: { brand: string }) {
     <header className="sticky top-0 z-40 border-b border-border/80 bg-bg/85 backdrop-blur-md">
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8"
+        className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between px-5 sm:px-8"
       >
         <a
           href="#hero"

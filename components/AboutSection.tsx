@@ -1,4 +1,5 @@
 import type { EducationItem, LeadershipItem } from "@/lib/content.types";
+import { Container } from "./Container";
 import { FadeIn } from "./FadeIn";
 import { SectionLabel } from "./SectionLabel";
 import { SkillPill } from "./SkillPill";
@@ -22,7 +23,7 @@ export function AboutSection({
       aria-labelledby="about-heading"
       className="scroll-mt-20 py-16 sm:py-24 lg:py-28"
     >
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <Container>
         <FadeIn>
           <SectionLabel>About</SectionLabel>
           <h2
@@ -102,7 +103,7 @@ export function AboutSection({
             </div>
           ) : null}
         </FadeIn>
-      </div>
+      </Container>
     </section>
   );
 }

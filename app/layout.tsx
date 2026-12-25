@@ -25,8 +25,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${content.name} — ${content.shortName}`,
-  description: content.tagline,
+  title: "Muhammed Saif C A | Software Developer - IoT & Embedded",
+  description: `${content.name} — Software Developer focused on IoT, Embedded Systems, and Python. ${content.tagline}`,
 };
 
 export default function RootLayout({
