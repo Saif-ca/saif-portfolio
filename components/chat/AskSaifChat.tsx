@@ -13,6 +13,7 @@ import { isSafeResumePath, parseAllowedAction, type AllowedAction } from "./chat
 import {
   DESKTOP_COMPANION_MEDIA_QUERY,
   isDesktopCompanionEligible,
+  useCompanionClearance,
   useDesktopCompanion,
 } from "./useDesktopCompanion";
 import { isLikelyMobileOrTouch, useVisualViewport } from "./useVisualViewport";
@@ -150,9 +151,16 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
   const mobileViewport = useVisualViewport(isOpen);
   const isKeyboardConstrained = Boolean(mobileViewport?.isConstrained);
   const matchesDesktopCompanion = useDesktopCompanion();
+  const clearance = useCompanionClearance(matchesDesktopCompanion);
+  const showLargeResting = isDesktopCompanionEligible({
+    matchesMediaQuery: matchesDesktopCompanion,
+    isKeyboardConstrained: false,
+    hasClearSpace: clearance.restingClear,
+  });
   const showDesktopCompanion = isDesktopCompanionEligible({
     matchesMediaQuery: matchesDesktopCompanion,
     isKeyboardConstrained,
+    hasClearSpace: clearance.openClear,
   });
 
   // Advance timed motion states (wake, greeting, error recovery, return to sleep)
@@ -589,6 +597,7 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
             aria-expanded={false}
             aria-controls="ask-saif-panel"
             aria-label={`Open Ask ${shortName} chat`}
+            data-companion-mode={showLargeResting ? "large" : "compact"}
             className="companion-launcher-btn group cursor-pointer"
           >
             <ChatAvatar
@@ -630,6 +639,7 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
             role="dialog"
             aria-modal="false"
             aria-labelledby="ask-saif-title"
+            data-companion-mode={showDesktopCompanion ? "large" : "compact"}
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}

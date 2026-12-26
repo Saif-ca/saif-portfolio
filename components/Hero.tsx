@@ -141,7 +141,7 @@ export function Hero({ name, title, tagline, location, availability }: HeroProps
           </h1>
 
           {/* Keep copy weighted left so the right side stays free for a future 3D avatar */}
-          <div className="lg:max-w-[65%]">
+          <div data-hero-copy="" className="lg:max-w-[65%]">
             <p className="mt-6 font-heading text-[clamp(1.15rem,2.4vw,1.9rem)] font-normal leading-[1.35] text-text-muted">
               {tagline}
             </p>

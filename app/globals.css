@@ -113,7 +113,7 @@
 }
 
 @media (min-width: 1024px) and (min-height: 600px) and (pointer: fine) {
-  .companion-launcher-btn {
+  .companion-launcher-btn[data-companion-mode="large"] {
     flex-direction: column;
     align-items: flex-end;
     gap: 0.25rem;
@@ -125,19 +125,19 @@
     backdrop-filter: none;
   }
 
-  .companion-launcher-btn:hover,
-  .companion-launcher-btn:focus-visible {
+  .companion-launcher-btn[data-companion-mode="large"]:hover,
+  .companion-launcher-btn[data-companion-mode="large"]:focus-visible {
     background-color: transparent;
     box-shadow: none;
   }
 
-  .companion-launcher-avatar {
+  .companion-launcher-btn[data-companion-mode="large"] .companion-launcher-avatar {
     width: 120px;
     height: 120px;
     border-radius: 0;
   }
 
-  .companion-launcher-pill {
+  .companion-launcher-btn[data-companion-mode="large"] .companion-launcher-pill {
     border: 1px solid var(--border-strong);
     background-color: color-mix(in srgb, var(--surface) 95%, transparent);
     padding: 0.45rem 0.95rem;
@@ -149,19 +149,19 @@
       box-shadow 200ms ease;
   }
 
-  .companion-launcher-btn:hover .companion-launcher-pill {
+  .companion-launcher-btn[data-companion-mode="large"]:hover .companion-launcher-pill {
     border-color: var(--accent-border);
     background-color: var(--surface-elevated);
     box-shadow: var(--shadow-accent-glow);
   }
 
-  .companion-launcher-btn:focus-visible .companion-launcher-pill {
+  .companion-launcher-btn[data-companion-mode="large"]:focus-visible .companion-launcher-pill {
     box-shadow:
       0 0 0 2px var(--bg),
       0 0 0 4px var(--accent);
   }
 
-  .companion-launcher-glow {
+  .companion-launcher-btn[data-companion-mode="large"] .companion-launcher-glow {
     opacity: var(--avatar-glow-opacity, 0.35);
   }
 }
