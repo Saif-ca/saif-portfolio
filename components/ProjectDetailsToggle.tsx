@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { SkillPill } from "./SkillPill";
+
+export const SHOW_PROJECT_EVENT = "portfolio:show-project";
 
 interface ProjectDetailsToggleProps {
   idPrefix: string;
@@ -20,8 +22,23 @@ export function ProjectDetailsToggle({
   hardware,
 }: ProjectDetailsToggleProps) {
   const [expanded, setExpanded] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const panelId = `${idPrefix}-details`;
+
+  useEffect(() => {
+    const handleShowProject = (event: Event) => {
+      const customEvent = event as CustomEvent<{ slug?: string }>;
+      if (customEvent.detail?.slug !== idPrefix) return;
+      setExpanded(true);
+      window.setTimeout(() => {
+        toggleRef.current?.focus({ preventScroll: true });
+      }, 150);
+    };
+
+    window.addEventListener(SHOW_PROJECT_EVENT, handleShowProject);
+    return () => window.removeEventListener(SHOW_PROJECT_EVENT, handleShowProject);
+  }, [idPrefix]);
 
   const hasDetails =
     Boolean(problem) ||
@@ -34,6 +51,7 @@ export function ProjectDetailsToggle({
   return (
     <div className="mt-6">
       <button
+        ref={toggleRef}
         type="button"
         onClick={() => setExpanded((prev) => !prev)}
         aria-expanded={expanded}

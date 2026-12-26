@@ -1,4 +1,5 @@
 import { AboutSection } from "@/components/AboutSection";
+import { AskSaifChat } from "@/components/chat/AskSaifChat";
 import { ContactSection } from "@/components/ContactSection";
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { FeaturedProject } from "@/components/FeaturedProject";
@@ -53,7 +54,7 @@ export default function Home() {
         />
       </main>
 
-      <footer className="border-t border-border py-8">
+      <footer className="border-t border-border pb-24 pt-8 sm:pb-20">
         <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-4 px-5 sm:px-8">
           <p className="font-mono text-xs text-text-subtle">{content.name}</p>
           <a
@@ -64,6 +65,8 @@ export default function Home() {
           </a>
         </div>
       </footer>
+
+      <AskSaifChat shortName={content.shortName} resumeUrl={content.resume_url} />
     </MotionProvider>
   );
 }
