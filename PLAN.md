@@ -115,9 +115,14 @@ Rollback: `git checkout main` (untouched) and delete the failed branch, or `git 
 **Do:** floating chat widget with quick-question buttons (education, projects, resume, contact). Handles actions from step 7. Max input length and basic rate limiting.
 **Done when:** works end to end on phone and desktop.
 
-### Step 9 — Avatar and chatbot link
-**Do:** avatar reacts while the bot answers (e.g. nod or gesture), idle otherwise.
-**Done when:** looks natural and does not slow the page.
+### Step 9 — Living Avatar System (FUTURE — NOT ACTIVE)
+**Approved direction:** evolve the 2D avatar poses into a rigged 2.5D **Living Avatar System**, developed incrementally in three phases once Step 8 is approved and Saif activates Step 9:
+1. **Motion foundation** — lightweight state-driven motion primitives, subtle transitions, and `prefers-reduced-motion` parity.
+2. **Character rigging** — rigged 2.5D layered avatar setup (preserving Saif's likeness and keeping assets light with static fallback).
+3. **Context-aware portfolio guidance** — avatar reactions and subtle guidance tied to chatbot answers and active portfolio sections.
+
+**Do (when activated):** avatar reacts naturally while the bot answers and provides context-aware guidance, idle otherwise. Do not start until Saif activates Step 9 in `TASKS.md`.
+**Done when:** looks natural, respects `prefers-reduced-motion`, and does not slow the page.
 
 ### Step 10 — Polish and launch
 **Do:** SEO metadata, Open Graph image, favicon, accessibility pass, performance pass on 4G, custom domain if available.
