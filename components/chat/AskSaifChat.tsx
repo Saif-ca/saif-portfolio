@@ -1,10 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion";
 import { SHOW_PROJECT_EVENT } from "../ProjectDetailsToggle";
-import { ChatAvatar, type AvatarPose } from "./ChatAvatar";
+import {
+  AVATAR_MOTION_META,
+  transitionAvatarMotion,
+  type AvatarMotionState,
+} from "./avatarMotion";
+import { ChatAvatar } from "./ChatAvatar";
 import { isSafeResumePath, parseAllowedAction, type AllowedAction } from "./chatActions";
+import {
+  DESKTOP_COMPANION_MEDIA_QUERY,
+  isDesktopCompanionEligible,
+  useDesktopCompanion,
+} from "./useDesktopCompanion";
 import { isLikelyMobileOrTouch, useVisualViewport } from "./useVisualViewport";
 
 const MAX_MESSAGE_LENGTH = 200;
@@ -53,11 +63,68 @@ function makeMessageId(): string {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
+/**
+ * Hides the outgoing header avatar on frame 0 of panel exit so it never
+ * coexists with the closed launcher's sleeping avatar during close, Escape,
+ * navigation close, or rapid reopen (R-007). Reserves its box so the header
+ * title does not shift during the exit fade.
+ */
+function PanelHeaderAvatar({
+  motionState,
+  size,
+}: {
+  motionState: AvatarMotionState;
+  size: number;
+}) {
+  const isPresent = useIsPresent();
+
+  if (!isPresent) {
+    return (
+      <span
+        aria-hidden="true"
+        style={{ width: size, height: size }}
+        className="inline-block shrink-0"
+      />
+    );
+  }
+
+  return (
+    <ChatAvatar
+      motionState={motionState}
+      size={size}
+      variant="framed"
+      className="rounded-full bg-surface-elevated"
+    />
+  );
+}
+
+/**
+ * Unmounts the floating desktop companion immediately when exiting so only
+ * one animated avatar ever exists during close handoff (R-007).
+ */
+function DesktopCompanionAvatar({
+  motionState,
+}: {
+  motionState: AvatarMotionState;
+}) {
+  const isPresent = useIsPresent();
+  if (!isPresent) return null;
+
+  return (
+    <ChatAvatar
+      motionState={motionState}
+      size={156}
+      sizes="156px"
+      variant="companion"
+    />
+  );
+}
+
 export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
   const shouldReduceMotion = useReducedMotion();
 
   const [isOpen, setIsOpen] = useState(false);
-  const [pose, setPose] = useState<AvatarPose>("sleeping");
+  const [motionState, dispatchMotion] = useReducer(transitionAvatarMotion, "sleeping");
   const [inputValue, setInputValue] = useState("");
   const [validationHint, setValidationHint] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -72,6 +139,7 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const messageLogRef = useRef<HTMLDivElement | null>(null);
   const openFocusTimerRef = useRef<number | null>(null);
+  const closeFocusTimerRef = useRef<number | null>(null);
   const requestIdRef = useRef(0);
   const activeRequestRef = useRef<ActiveRequest | null>(null);
   const inFlightRef = useRef(false);
@@ -81,6 +149,27 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
 
   const mobileViewport = useVisualViewport(isOpen);
   const isKeyboardConstrained = Boolean(mobileViewport?.isConstrained);
+  const matchesDesktopCompanion = useDesktopCompanion();
+  const showDesktopCompanion = isDesktopCompanionEligible({
+    matchesMediaQuery: matchesDesktopCompanion,
+    isKeyboardConstrained,
+  });
+
+  // Advance timed motion states (wake, greeting, error recovery, return to sleep)
+  // and always clear pending timers when the state changes or component unmounts.
+  useEffect(() => {
+    const meta = AVATAR_MOTION_META[motionState];
+    if (meta.autoSettleMs === null || meta.autoSettleEvent === null) {
+      return;
+    }
+    const nextEvent = meta.autoSettleEvent;
+    const timerId = window.setTimeout(() => {
+      dispatchMotion(nextEvent);
+    }, meta.autoSettleMs);
+    return () => {
+      window.clearTimeout(timerId);
+    };
+  }, [motionState]);
 
   const cancelActiveRequest = useCallback((): string | null => {
     requestIdRef.current += 1;
@@ -106,6 +195,10 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
         window.clearTimeout(openFocusTimerRef.current);
         openFocusTimerRef.current = null;
       }
+      if (closeFocusTimerRef.current !== null) {
+        window.clearTimeout(closeFocusTimerRef.current);
+        closeFocusTimerRef.current = null;
+      }
       cancelActiveRequest();
     };
   }, [cancelActiveRequest]);
@@ -128,10 +221,14 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
         window.clearTimeout(openFocusTimerRef.current);
         openFocusTimerRef.current = null;
       }
+      if (closeFocusTimerRef.current !== null) {
+        window.clearTimeout(closeFocusTimerRef.current);
+        closeFocusTimerRef.current = null;
+      }
       const cancelledQuery = cancelActiveRequest();
       setIsLoading(false);
       setIsOpen(false);
-      setPose("sleeping");
+      dispatchMotion("CHAT_CLOSE");
       setValidationHint(null);
       setActionFeedback(null);
       if (cancelledQuery) {
@@ -144,7 +241,8 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
       }
       setLiveStatus("Chat closed");
       if (restoreFocus) {
-        window.setTimeout(() => {
+        closeFocusTimerRef.current = window.setTimeout(() => {
+          closeFocusTimerRef.current = null;
           launcherRef.current?.focus({ preventScroll: true });
         }, 0);
       }
@@ -154,8 +252,12 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
 
   const handleOpen = useCallback(() => {
     const mobileOrTouch = isLikelyMobileOrTouch();
+    if (closeFocusTimerRef.current !== null) {
+      window.clearTimeout(closeFocusTimerRef.current);
+      closeFocusTimerRef.current = null;
+    }
     setIsOpen(true);
-    setPose("waving");
+    dispatchMotion("CHAT_OPEN");
     setValidationHint(null);
     setActionFeedback(null);
     setLiveStatus(`Ask ${shortName} chat opened. Ready for your question.`);
@@ -220,7 +322,7 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
       lastSentAtRef.current = now;
       setError(null);
       setIsLoading(true);
-      setPose("thinking");
+      dispatchMotion("REQUEST_START");
       setLiveStatus("Thinking...");
       if (clearInput) {
         setInputValue("");
@@ -322,7 +424,7 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
             suggestions: safeSuggestions,
           },
         ]);
-        setPose("explaining");
+        dispatchMotion("RESPONSE_RECEIVED");
         // The role="log" message region announces the new assistant answer text directly.
         setLiveStatus("");
       } catch (err) {
@@ -340,7 +442,7 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
         // Allow an explicit retry without waiting for the client cooldown.
         lastSentAtRef.current = 0;
         // Do not show "explaining" when no real answer arrived.
-        setPose("waving");
+        dispatchMotion("REQUEST_ERROR");
         setLiveStatus("");
       } finally {
         window.clearTimeout(timeoutId);
@@ -445,9 +547,26 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
 
   const statusText = isLoading
     ? "Thinking..."
-    : pose === "explaining"
+    : motionState === "explaining"
       ? "Answered"
-      : "Ready for your question";
+      : motionState === "error"
+        ? "Could not reach assistant"
+        : "Ready for your question";
+
+  const handleLauncherPointerEnter = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (event.pointerType === "touch") return;
+    dispatchMotion("WAKE_HINT");
+  };
+
+  const handleLauncherFocus = (event: React.FocusEvent<HTMLButtonElement>) => {
+    try {
+      if (event.currentTarget.matches(":focus-visible")) {
+        dispatchMotion("WAKE_HINT");
+      }
+    } catch {
+      dispatchMotion("WAKE_HINT");
+    }
+  };
 
   return (
     <>
@@ -456,28 +575,54 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
         {liveStatus}
       </div>
 
-      {/* Closed floating launcher */}
+      {/* Closed floating launcher — single ChatAvatar scales from 44px mobile to 120px desktop */}
       {!isOpen ? (
         <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 sm:bottom-6 sm:right-6">
           <button
             ref={launcherRef}
             type="button"
             onClick={handleOpen}
+            onPointerEnter={handleLauncherPointerEnter}
+            onPointerLeave={() => dispatchMotion("WAKE_END")}
+            onFocus={handleLauncherFocus}
+            onBlur={() => dispatchMotion("WAKE_END")}
             aria-expanded={false}
             aria-controls="ask-saif-panel"
             aria-label={`Open Ask ${shortName} chat`}
-            className="group flex cursor-pointer items-center gap-2.5 rounded-pill border border-border-strong bg-surface/95 py-1.5 pl-2 pr-4 shadow-lg backdrop-blur-md transition-all duration-200 hover:border-accent-border hover:bg-surface-elevated hover:shadow-accent-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            className="companion-launcher-btn group cursor-pointer"
           >
-            <ChatAvatar pose="sleeping" size={44} className="rounded-full" />
-            <span className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-text transition-colors duration-200 group-hover:text-accent">
-              Ask {shortName}
+            <ChatAvatar
+              motionState={motionState}
+              variant="launcher"
+              intrinsicSize={120}
+              sizes={`${DESKTOP_COMPANION_MEDIA_QUERY} 120px, 44px`}
+              className="companion-launcher-avatar"
+            />
+            <span className="companion-launcher-pill">
+              <span className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-text transition-colors duration-200 group-hover:text-accent">
+                Ask {shortName}
+              </span>
             </span>
           </button>
         </div>
       ) : null}
 
-      {/* Open chat dialog */}
+      {/* Open chat dialog + single desktop companion (adjacent, never duplicated in header) */}
       <AnimatePresence>
+        {isOpen && showDesktopCompanion ? (
+          <motion.div
+            key="ask-saif-companion"
+            aria-hidden="true"
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0 } }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-none fixed bottom-6 right-[calc(1.5rem+380px+0.75rem)] z-50"
+          >
+            <DesktopCompanionAvatar motionState={motionState} />
+          </motion.div>
+        ) : null}
+
         {isOpen ? (
           <motion.section
             key="ask-saif-panel"
@@ -507,11 +652,12 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
               }`}
             >
               <div className="flex min-w-0 items-center gap-3">
-                <ChatAvatar
-                  pose={pose}
-                  size={isKeyboardConstrained ? 40 : 52}
-                  className="rounded-full bg-surface-elevated"
-                />
+                {!showDesktopCompanion ? (
+                  <PanelHeaderAvatar
+                    motionState={motionState}
+                    size={isKeyboardConstrained ? 40 : 52}
+                  />
+                ) : null}
                 <div className="min-w-0">
                   <h2
                     ref={titleRef}

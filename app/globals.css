@@ -61,6 +61,272 @@
   --shadow-accent-glow: 0 0 0 1px var(--accent-border), 0 12px 32px -8px var(--accent-glow);
 }
 
+/* Living Avatar System (Phase 9A): GPU-composited transform/opacity motion only */
+.companion-launcher-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  background-color: color-mix(in srgb, var(--surface) 95%, transparent);
+  padding: 0.375rem 1rem 0.375rem 0.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  outline: none;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.companion-launcher-btn:hover {
+  border-color: var(--accent-border);
+  background-color: var(--surface-elevated);
+  box-shadow: var(--shadow-accent-glow);
+}
+
+.companion-launcher-btn:focus-visible {
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--accent);
+}
+
+.companion-launcher-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+}
+
+.companion-launcher-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-full);
+}
+
+.avatar-companion-glow {
+  opacity: var(--avatar-glow-opacity, 0.35);
+}
+
+.companion-launcher-glow {
+  opacity: 0;
+}
+
+@media (min-width: 1024px) and (min-height: 600px) and (pointer: fine) {
+  .companion-launcher-btn {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background-color: transparent;
+    padding: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  .companion-launcher-btn:hover,
+  .companion-launcher-btn:focus-visible {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .companion-launcher-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 0;
+  }
+
+  .companion-launcher-pill {
+    border: 1px solid var(--border-strong);
+    background-color: color-mix(in srgb, var(--surface) 95%, transparent);
+    padding: 0.45rem 0.95rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+    transition:
+      border-color 200ms ease,
+      background-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .companion-launcher-btn:hover .companion-launcher-pill {
+    border-color: var(--accent-border);
+    background-color: var(--surface-elevated);
+    box-shadow: var(--shadow-accent-glow);
+  }
+
+  .companion-launcher-btn:focus-visible .companion-launcher-pill {
+    box-shadow:
+      0 0 0 2px var(--bg),
+      0 0 0 4px var(--accent);
+  }
+
+  .companion-launcher-glow {
+    opacity: var(--avatar-glow-opacity, 0.35);
+  }
+}
+
+.avatar-motion-stage {
+  transform-origin: 50% 88%;
+  will-change: transform, opacity;
+}
+
+.avatar-motion-stage[data-motion-paused="true"] {
+  animation-play-state: paused !important;
+}
+
+.avatar-motion-sleeping {
+  animation: avatar-sleeping-breath 5.2s ease-in-out infinite;
+}
+
+.avatar-motion-wake {
+  animation: avatar-wake-ack 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.avatar-motion-greeting {
+  animation: avatar-greeting-wave 1150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.avatar-motion-ready {
+  animation: avatar-ready-idle 4.4s ease-in-out infinite;
+}
+
+.avatar-motion-thinking {
+  animation: avatar-thinking-ponder 2.4s ease-in-out infinite;
+}
+
+.avatar-motion-explaining {
+  animation:
+    avatar-explaining-pop 550ms cubic-bezier(0.22, 1, 0.36, 1) 1,
+    avatar-explaining-idle 4s ease-in-out 550ms infinite;
+}
+
+.avatar-motion-error {
+  animation: avatar-error-recover 650ms ease-out forwards;
+}
+
+.avatar-motion-return-sleep {
+  animation: avatar-return-sleep 480ms ease-out forwards;
+}
+
+@keyframes avatar-sleeping-breath {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.96;
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.018);
+    opacity: 1;
+  }
+}
+
+@keyframes avatar-wake-ack {
+  0% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  38% {
+    transform: translateY(-5px) scale(1.045) rotate(-1.5deg);
+  }
+  72% {
+    transform: translateY(-2px) scale(1.02) rotate(0.8deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes avatar-greeting-wave {
+  0% {
+    transform: translateY(4px) scale(0.97) rotate(0deg);
+  }
+  24% {
+    transform: translateY(-5px) scale(1.035) rotate(-2deg);
+  }
+  48% {
+    transform: translateY(-3px) scale(1.025) rotate(2deg);
+  }
+  72% {
+    transform: translateY(-1.5px) scale(1.01) rotate(-0.8deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes avatar-ready-idle {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.014);
+  }
+}
+
+@keyframes avatar-thinking-ponder {
+  0%,
+  100% {
+    transform: translateY(-1px) rotate(-1.6deg) scale(1.01);
+  }
+  50% {
+    transform: translateY(-3.5px) rotate(1.6deg) scale(1.02);
+  }
+}
+
+@keyframes avatar-explaining-pop {
+  0% {
+    transform: translateY(2px) scale(0.985);
+  }
+  45% {
+    transform: translateY(-4px) scale(1.032);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes avatar-explaining-idle {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.015);
+  }
+}
+
+@keyframes avatar-error-recover {
+  0%,
+  100% {
+    transform: translateX(0) translateY(0) scale(1);
+  }
+  20% {
+    transform: translateX(-3px) translateY(1px) scale(0.985);
+  }
+  45% {
+    transform: translateX(3px) translateY(1px) scale(0.985);
+  }
+  70% {
+    transform: translateX(-1.5px) translateY(0) scale(0.995);
+  }
+}
+
+@keyframes avatar-return-sleep {
+  0% {
+    transform: translateY(-2px) scale(1.01);
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(3px) scale(0.982);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.96;
+  }
+}
+
 html {
   background-color: var(--bg);
   color: var(--text);

@@ -55,7 +55,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-border pb-24 pt-8 sm:pb-20">
-        <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-4 px-5 sm:px-8">
+        <div className="mx-auto flex w-full max-w-[1200px] flex-wrap items-center justify-between gap-4 px-5 sm:px-8 lg:pr-44 xl:pr-40 2xl:pr-8">
           <p className="font-mono text-xs text-text-subtle">{content.name}</p>
           <a
             href="#hero"
