@@ -215,7 +215,7 @@ def _keyword_score(normalized_msg: str, msg_tokens: list[str], msg_stems: list[s
     if " " in norm_kw:
         phrase_pattern = re.compile(rf"(?<!\w){re.escape(norm_kw)}(?!\w)")
         if phrase_pattern.search(normalized_msg):
-            return 3.0
+            return 3.0 + 0.5 * len(norm_kw.split(" "))
         # Otherwise fall back to matching its meaningful tokens individually.
         kw_tokens = [tok for tok in norm_kw.split(" ") if tok and tok not in STOPWORDS]
         if not kw_tokens:
@@ -294,11 +294,22 @@ def match_question(
         keywords = item.get("keywords", [])
         if not isinstance(keywords, list):
             continue
-        score = sum(
-            _keyword_score(normalized_msg, msg_tokens, msg_stems, kw)
-            for kw in keywords
-            if isinstance(kw, str)
-        )
+        # Deduplicate scores for keywords that share the same stem (e.g. "project"
+        # and "projects") so singular/plural variants do not double-count one word.
+        per_key_scores: dict[str, float] = {}
+        for kw in keywords:
+            if not isinstance(kw, str):
+                continue
+            norm_kw = normalize_text(kw)
+            if not norm_kw:
+                continue
+            kw_score = _keyword_score(normalized_msg, msg_tokens, msg_stems, kw)
+            if kw_score <= 0.0:
+                continue
+            dedup_key = norm_kw if " " in norm_kw else simple_stem(norm_kw)
+            if kw_score > per_key_scores.get(dedup_key, 0.0):
+                per_key_scores[dedup_key] = kw_score
+        score = sum(per_key_scores.values())
         if score > best_score:
             best_score = score
             best_item = item

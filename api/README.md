@@ -13,10 +13,10 @@ No external APIs or LLMs are called, and incoming messages are never stored or l
 
 ## Setup
 
-Create a virtual environment and install dependencies from the project root:
+Create a virtual environment (Python 3.12–3.14 recommended; matches Vercel's Python runtime) and install dependencies from the project root:
 
 ```powershell
-python -m venv .venv
+py -3.13 -m venv .venv
 .\.venv\Scripts\pip install -r requirements.txt
 ```
 
@@ -29,7 +29,7 @@ To run the API locally or execute the FastAPI endpoint tests, also install `uvic
 ## Run tests
 
 ```powershell
-.\.venv\Scripts\pytest api/tests/test_matcher.py -v
+.\.venv\Scripts\python -m pytest api/tests/test_matcher.py -v
 ```
 
 ## Run locally with uvicorn
