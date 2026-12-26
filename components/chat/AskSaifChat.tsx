@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { SHOW_PROJECT_EVENT } from "../ProjectDetailsToggle";
 import { ChatAvatar, type AvatarPose } from "./ChatAvatar";
 import { isSafeResumePath, parseAllowedAction, type AllowedAction } from "./chatActions";
+import { isLikelyMobileOrTouch, useVisualViewport } from "./useVisualViewport";
 
 const MAX_MESSAGE_LENGTH = 200;
 const REQUEST_TIMEOUT_MS = 12_000;
@@ -67,14 +68,19 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
   const [liveStatus, setLiveStatus] = useState("");
 
   const launcherRef = useRef<HTMLButtonElement | null>(null);
+  const titleRef = useRef<HTMLHeadingElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const messageLogRef = useRef<HTMLDivElement | null>(null);
+  const openFocusTimerRef = useRef<number | null>(null);
   const requestIdRef = useRef(0);
   const activeRequestRef = useRef<ActiveRequest | null>(null);
   const inFlightRef = useRef(false);
   const lastSentAtRef = useRef(0);
   const isOpenRef = useRef(false);
   const mountedRef = useRef(true);
+
+  const mobileViewport = useVisualViewport(isOpen);
+  const isKeyboardConstrained = Boolean(mobileViewport?.isConstrained);
 
   const cancelActiveRequest = useCallback((): string | null => {
     requestIdRef.current += 1;
@@ -96,21 +102,32 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
+      if (openFocusTimerRef.current !== null) {
+        window.clearTimeout(openFocusTimerRef.current);
+        openFocusTimerRef.current = null;
+      }
       cancelActiveRequest();
     };
   }, [cancelActiveRequest]);
 
-  // Scroll newest message into view inside the panel only.
+  // Scroll the internal message log container directly (avoid scrollIntoView,
+  // which can force the background page to scroll on mobile browsers).
   useEffect(() => {
     if (!isOpen) return;
-    messagesEndRef.current?.scrollIntoView({
+    const container = messageLogRef.current;
+    if (!container) return;
+    container.scrollTo({
+      top: container.scrollHeight,
       behavior: shouldReduceMotion ? "auto" : "smooth",
-      block: "end",
     });
-  }, [messages, isLoading, error, isOpen, shouldReduceMotion]);
+  }, [messages, isLoading, error, isOpen, isKeyboardConstrained, shouldReduceMotion]);
 
   const handleClose = useCallback(
     ({ restoreFocus = true }: { restoreFocus?: boolean } = {}) => {
+      if (openFocusTimerRef.current !== null) {
+        window.clearTimeout(openFocusTimerRef.current);
+        openFocusTimerRef.current = null;
+      }
       const cancelledQuery = cancelActiveRequest();
       setIsLoading(false);
       setIsOpen(false);
@@ -136,13 +153,24 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
   );
 
   const handleOpen = useCallback(() => {
+    const mobileOrTouch = isLikelyMobileOrTouch();
     setIsOpen(true);
     setPose("waving");
     setValidationHint(null);
     setActionFeedback(null);
     setLiveStatus(`Ask ${shortName} chat opened. Ready for your question.`);
-    window.setTimeout(() => {
-      inputRef.current?.focus({ preventScroll: true });
+    if (openFocusTimerRef.current !== null) {
+      window.clearTimeout(openFocusTimerRef.current);
+    }
+    openFocusTimerRef.current = window.setTimeout(() => {
+      openFocusTimerRef.current = null;
+      if (mobileOrTouch) {
+        // Focus the non-editable dialog heading on mobile/touch so opening
+        // the chat does not automatically summon the software keyboard.
+        titleRef.current?.focus({ preventScroll: true });
+      } else {
+        inputRef.current?.focus({ preventScroll: true });
+      }
     }, 60);
   }, [shortName]);
 
@@ -430,7 +458,7 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
 
       {/* Closed floating launcher */}
       {!isOpen ? (
-        <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
+        <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 sm:bottom-6 sm:right-6">
           <button
             ref={launcherRef}
             type="button"
@@ -461,16 +489,35 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-3 bottom-3 z-50 flex max-h-[min(78dvh,560px)] flex-col overflow-hidden rounded-card border border-border-strong bg-surface/98 shadow-2xl backdrop-blur-md sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[380px] sm:max-h-[min(76dvh,580px)]"
+            style={
+              isKeyboardConstrained && mobileViewport
+                ? {
+                    top: `${mobileViewport.top + 8}px`,
+                    bottom: "auto",
+                    maxHeight: `${Math.max(180, mobileViewport.height - 16)}px`,
+                  }
+                : undefined
+            }
+            className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex max-h-[min(78dvh,560px)] flex-col overflow-hidden rounded-card border border-border-strong bg-surface/98 shadow-2xl backdrop-blur-md sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[380px] sm:max-h-[min(76dvh,580px)]"
           >
             {/* Header */}
-            <header className="flex items-center justify-between gap-3 border-b border-border bg-bg/80 px-4 py-3">
+            <header
+              className={`flex shrink-0 items-center justify-between gap-3 border-b border-border bg-bg/80 px-4 ${
+                isKeyboardConstrained ? "py-2" : "py-3"
+              }`}
+            >
               <div className="flex min-w-0 items-center gap-3">
-                <ChatAvatar pose={pose} size={52} className="rounded-full bg-surface-elevated" />
+                <ChatAvatar
+                  pose={pose}
+                  size={isKeyboardConstrained ? 40 : 52}
+                  className="rounded-full bg-surface-elevated"
+                />
                 <div className="min-w-0">
                   <h2
+                    ref={titleRef}
                     id="ask-saif-title"
-                    className="truncate font-heading text-base font-semibold text-text"
+                    tabIndex={-1}
+                    className="truncate rounded-[var(--radius-sm)] font-heading text-base font-semibold text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     Ask {shortName}
                   </h2>
@@ -510,11 +557,14 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
 
             {/* Message area — live log announces new assistant answers directly */}
             <div
+              ref={messageLogRef}
               role="log"
               aria-live="polite"
               aria-relevant="additions"
               aria-label={`Chat messages with ${shortName}`}
-              className="flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4"
+              className={`min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 ${
+                isKeyboardConstrained ? "py-2.5" : "py-4"
+              }`}
             >
               {messages.length === 0 ? (
                 <div className="rounded-button border border-border bg-bg/60 p-3.5 text-sm leading-relaxed text-text-muted">
@@ -606,23 +656,33 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
                   {actionFeedback}
                 </p>
               ) : null}
-
-              <div ref={messagesEndRef} />
             </div>
 
             {/* Quick questions */}
-            <div className="border-t border-border bg-bg/50 px-4 py-2.5">
-              <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-text-subtle">
-                Quick questions
-              </p>
-              <div className="flex flex-wrap gap-1.5">
+            <div
+              className={`shrink-0 border-t border-border bg-bg/50 px-4 ${
+                isKeyboardConstrained ? "py-1.5" : "py-2.5"
+              }`}
+            >
+              {!isKeyboardConstrained ? (
+                <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-text-subtle">
+                  Quick questions
+                </p>
+              ) : null}
+              <div
+                className={
+                  isKeyboardConstrained
+                    ? "flex flex-nowrap gap-1.5 overflow-x-auto pb-0.5"
+                    : "flex flex-wrap gap-1.5"
+                }
+              >
                 {QUICK_QUESTIONS.map((item) => (
                   <button
                     key={item.label}
                     type="button"
                     disabled={isLoading}
                     onClick={() => void sendMessage(item.query)}
-                    className="cursor-pointer rounded-pill border border-border bg-surface px-2.5 py-1 font-mono text-[11px] text-text-muted transition-colors duration-200 hover:border-accent-border hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-60"
+                    className="shrink-0 cursor-pointer rounded-pill border border-border bg-surface px-2.5 py-1 font-mono text-[11px] text-text-muted transition-colors duration-200 hover:border-accent-border hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {item.label}
                   </button>
@@ -633,7 +693,9 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
             {/* Input form */}
             <form
               onSubmit={handleFormSubmit}
-              className="border-t border-border bg-bg/80 px-4 py-3"
+              className={`shrink-0 border-t border-border bg-bg/80 px-4 ${
+                isKeyboardConstrained ? "py-2" : "py-3"
+              }`}
               noValidate
             >
               <div className="flex items-center gap-2">
