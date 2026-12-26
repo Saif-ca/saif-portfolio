@@ -23,6 +23,7 @@ export function ProjectDetailsToggle({
 }: ProjectDetailsToggleProps) {
   const [expanded, setExpanded] = useState(false);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
+  const focusTimerRef = useRef<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
   const panelId = `${idPrefix}-details`;
 
@@ -31,14 +32,34 @@ export function ProjectDetailsToggle({
       const customEvent = event as CustomEvent<{ slug?: string }>;
       if (customEvent.detail?.slug !== idPrefix) return;
       setExpanded(true);
-      window.setTimeout(() => {
-        toggleRef.current?.focus({ preventScroll: true });
-      }, 150);
+
+      if (focusTimerRef.current !== null) {
+        window.clearTimeout(focusTimerRef.current);
+      }
+
+      // Single scroll + focus target after layout updates so the toggle and
+      // expanded details remain visible below the sticky header on mobile & desktop.
+      focusTimerRef.current = window.setTimeout(() => {
+        focusTimerRef.current = null;
+        const target = toggleRef.current;
+        if (!target) return;
+        target.scrollIntoView({
+          behavior: shouldReduceMotion ? "auto" : "smooth",
+          block: "start",
+        });
+        target.focus({ preventScroll: true });
+      }, 60);
     };
 
     window.addEventListener(SHOW_PROJECT_EVENT, handleShowProject);
-    return () => window.removeEventListener(SHOW_PROJECT_EVENT, handleShowProject);
-  }, [idPrefix]);
+    return () => {
+      window.removeEventListener(SHOW_PROJECT_EVENT, handleShowProject);
+      if (focusTimerRef.current !== null) {
+        window.clearTimeout(focusTimerRef.current);
+        focusTimerRef.current = null;
+      }
+    };
+  }, [idPrefix, shouldReduceMotion]);
 
   const hasDetails =
     Boolean(problem) ||
@@ -56,7 +77,7 @@ export function ProjectDetailsToggle({
         onClick={() => setExpanded((prev) => !prev)}
         aria-expanded={expanded}
         aria-controls={panelId}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-button border border-border-strong bg-surface-elevated px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-text transition-all duration-200 hover:border-accent-border hover:text-accent hover:shadow-accent-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+        className="inline-flex scroll-mt-24 cursor-pointer items-center gap-2 rounded-button border border-border-strong bg-surface-elevated px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-text transition-all duration-200 hover:border-accent-border hover:text-accent hover:shadow-accent-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
       >
         <span>{expanded ? "Hide details" : "Show details"}</span>
         <svg

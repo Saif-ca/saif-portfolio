@@ -378,6 +378,15 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
         handleClose({ restoreFocus: false });
       }
 
+      if (action.kind === "show_project") {
+        // Let ProjectDetailsToggle perform the single scroll + visible focus once expanded,
+        // avoiding competing smooth scrolls and offscreen focus on mobile.
+        window.dispatchEvent(
+          new CustomEvent(SHOW_PROJECT_EVENT, { detail: { slug: action.slug } })
+        );
+        return;
+      }
+
       const target = document.getElementById(action.targetId);
       if (target) {
         target.scrollIntoView({
@@ -386,23 +395,17 @@ export function AskSaifChat({ shortName, resumeUrl }: AskSaifChatProps) {
         });
       }
 
-      if (action.kind === "show_project") {
-        window.dispatchEvent(
-          new CustomEvent(SHOW_PROJECT_EVENT, { detail: { slug: action.slug } })
-        );
-      } else {
-        // Move focus cleanly to the destination heading without re-scrolling.
-        window.setTimeout(() => {
-          const heading = document.getElementById(`${action.targetId}-heading`);
-          const focusTarget = heading ?? target;
-          if (focusTarget) {
-            if (!focusTarget.hasAttribute("tabindex")) {
-              focusTarget.setAttribute("tabindex", "-1");
-            }
-            focusTarget.focus({ preventScroll: true });
+      // Move focus cleanly to the destination heading without re-scrolling.
+      window.setTimeout(() => {
+        const heading = document.getElementById(`${action.targetId}-heading`);
+        const focusTarget = heading ?? target;
+        if (focusTarget) {
+          if (!focusTarget.hasAttribute("tabindex")) {
+            focusTarget.setAttribute("tabindex", "-1");
           }
-        }, 120);
-      }
+          focusTarget.focus({ preventScroll: true });
+        }
+      }, 120);
     },
     [handleClose, resumeUrl, shouldReduceMotion]
   );
